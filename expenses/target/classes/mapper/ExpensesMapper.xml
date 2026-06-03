@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.expenses.mapper.ExpensesMapper">
+
+    <select id="findExpensesList" resultType="com.expenses.dto.ExpensesResponse">
+        select
+          a.id 					as "recordID"
+        , a.date_time 			as "dateTime"
+        , b.category_name 		as "categoryExpenses"
+        , c.payment_type_name 	as "paymentType"
+        , a.amount 				as "amount"
+        , a.remark 				as "remark"
+        from expenses a
+        left join expense_categories b
+        on a.expense_category_id = b.id
+        left join payment_types c
+        on a.payment_type_id = c.id
+    where (coalesce(#{recordID}, '') = '' or a.id = #{recordID} )
+    </select>
+
+</mapper>

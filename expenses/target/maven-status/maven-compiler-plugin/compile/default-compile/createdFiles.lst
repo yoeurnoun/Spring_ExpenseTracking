@@ -1,0 +1,10 @@
+com\expenses\dto\ExpensesRequest.class
+com\expenses\entity\Expense.class
+com\expenses\serviceImpl\ExpensesServiceImpl.class
+com\expenses\MyBatisConfig.class
+com\expenses\controller\ExpensesInfo.class
+com\expenses\dto\ExpensesResponse$ExpensesResponseBuilder.class
+com\expenses\service\ExpensesService.class
+com\expenses\mapper\ExpensesMapper.class
+com\expenses\DemoApplication.class
+com\expenses\dto\ExpensesResponse.class
