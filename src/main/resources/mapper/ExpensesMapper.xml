@@ -6,9 +6,9 @@
 
     <select id="findExpensesList" resultType="com.expenses.dto.ExpensesResponse">
         select
-          a.id 					as "recordID"
-        , a.date_time 			as "dateTime"
-        , b.category_name 		as "categoryExpenses"
+          a.id 					as "ID"
+        , a.date_time 			as "expenseDate"
+        , b.category_name 		as "category"
         , c.payment_type_name 	as "paymentType"
         , a.amount 				as "amount"
         , a.remark 				as "remark"
@@ -17,7 +17,22 @@
         on a.expense_category_id = b.id
         left join payment_types c
         on a.payment_type_id = c.id
-    where (coalesce(#{recordID}, '') = '' or a.id = #{recordID} )
+    where (coalesce(#{ID}, '') = '' or a.id = #{ID} )
+    order by a.id asc
     </select>
+
+    <insert id="registerNewExpense" parameterType="com.expenses.dto.ExpensesRequest">
+        INSERT INTO expenses (
+            expense_category_id ,
+            payment_type_id ,
+            amount ,
+            remark
+        ) VALUES (
+            #{category},
+            #{paymentType},
+            #{amount},
+            #{remark}
+        )
+    </insert>
 
 </mapper>

@@ -1,5 +1,6 @@
 package com.expenses.serviceImpl;
 
+import com.expenses.dto.ExpensesRequest;
 import com.expenses.dto.ExpensesResponse;
 import com.expenses.mapper.ExpensesMapper;
 import org.springframework.stereotype.Service;
@@ -19,6 +20,14 @@ public class ExpensesServiceImpl implements ExpensesService{
     @Override
     public List<ExpensesResponse> findExpensesList(){
         return expensesMapper.findExpensesList();
+    }
+
+    @Override
+    public ExpensesRequest registerNewExpense(ExpensesRequest expensesRequest) {
+        // Logic to save the DTO to PostgreSQL database
+        expensesMapper.registerNewExpense(expensesRequest);
+
+        return null;
     }
 
 }

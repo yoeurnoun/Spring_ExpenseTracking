@@ -9,16 +9,12 @@ import java.time.LocalDate;
 
 @Data
 public class ExpensesRequest {
-    @NotNull
-    private LocalDate expenseDate;
-
+    private String ID;
     @NotBlank
-    private String category;
-
-    private String description;
-
+    private int category;
     @NotNull
     private BigDecimal amount;
+    private int paymentType;
+    private String remark;
 
-    private String paymentMethod;
 }
