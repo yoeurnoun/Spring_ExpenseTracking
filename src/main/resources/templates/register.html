@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-header">
+            <div class="logo">MY APP</div>
+            <h1>Create Account</h1>
+            <p>Join us today! Create your account.</p>
+        </div>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="regEmail">Email Address</label>
+                <input type="email" id="regEmail"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username"
+                       placeholder="Choose a username" required>
+            </div>
+
+            
+            
+            <div class="form-group">
+                <label for="regPassword">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="regPassword"
+                        placeholder="Enter password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="regPassword">
+                        Show
+                    </button>
+                </div>
+
+                <div class="password-strength">
+                    <div class="strength-bars">
+                        <span class="strength-bar"></span>
+                        <span class="strength-bar"></span>
+                        <span class="strength-bar"></span>
+                    </div>
+
+                    <p id="strengthText"></p>
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="confirmPassword"
+                           placeholder="Confirm password" required>
+                    <button type="button" class="toggle-password"
+                            data-target="confirmPassword">Show</button>
+                </div>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Create Account
+            </button>
+
+            <p id="message" class="message"></p>
+
+        </form>
+
+        <div class="auth-footer">
+            Already have an account?
+            <a href="login.html">Sign In</a>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

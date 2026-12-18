@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add New Expense</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="auth-container expense-container">
+
+        <div class="auth-header">
+            <div class="logo">MY EXPENSE APP</div>
+
+            <h1>Add New Expense</h1>
+
+            <p>Record your daily expenses</p>
+        </div>
+
+        <form id="expenseForm">
+
+            <!-- Expense Title -->
+            <div class="form-group">
+                <label for="expenseTitle">Expense Title</label>
+
+                <input
+                    type="text"
+                    id="expenseTitle"
+                    placeholder="e.g. Lunch with colleagues"
+                    required
+                >
+            </div>
+
+            <!-- Amount and Date -->
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="amount">Amount ($)</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="0.00"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="expenseDate">Expense Date</label>
+
+                    <input
+                        type="date"
+                        id="expenseDate"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+                <label for="category">Category</label>
+
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Food">Food & Dining</option>
+                    <option value="Transportation">Transportation</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills & Utilities</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Education">Education</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="form-group">
+                <label for="paymentMethod">Payment Method</label>
+
+                <select id="paymentMethod" required>
+                    <option value="">Select Payment Method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Mobile Banking">Mobile Banking</option>
+                </select>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+                <label for="description">Description</label>
+
+                <textarea
+                    id="description"
+                    rows="3"
+                    placeholder="Additional notes..."
+                ></textarea>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Save Expense
+            </button>
+
+            <p id="expenseMessage" class="message"></p>
+
+        </form>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
