@@ -16,5 +16,6 @@ public class ExpensesRequest {
     private BigDecimal amount;
     private int paymentType;
     private String remark;
+    private String currency;
 
 }

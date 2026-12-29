@@ -26,28 +26,31 @@ public class ExpensesInfo {
         this.expensesService = expensesService;
     }
 
-    @GetMapping("/new")
-    public String showExpenseForm(Model model) {
-        model.addAttribute("expense", new ExpensesRequest());
-        return "InputExpense";
-    }
+//    @PostMapping("/api/expensesListInquiry")
+//    public HttpEntity<List<ExpensesResponse>> getExpensesList(@RequestBody Map<String, Object> payload){
+//
+//        List<ExpensesResponse> expenseList = expensesService.findExpensesList();
+//        return new ResponseEntity<>(expenseList, HttpStatus.OK);
+//    }
 
     @PostMapping("/api/expensesListInquiry")
-    public HttpEntity<List<ExpensesResponse>> getExpensesList(@RequestBody Map<String, Object> payload){
+    public ResponseEntity<List<ExpensesResponse>> getExpensesList() {
 
-        List<ExpensesResponse> expenseList = expensesService.findExpensesList();
-        return new ResponseEntity<>(expenseList, HttpStatus.OK);
+        List<ExpensesResponse> expenseList =
+                expensesService.findExpensesList();
+
+        return ResponseEntity.ok(expenseList);
     }
 
     @PostMapping("/api/registerExpenses")
     public ResponseEntity<?> registerExpense(@RequestBody ExpensesRequest expensesRequest){
 
         // Call service to process registration
-        ExpensesRequest expenseInfo = expensesService.registerNewExpense(expensesRequest);
+        ExpensesResponse expenseInfo = expensesService.registerNewExpense(expensesRequest);
 
         // Create the success message
         ApiResponse<ExpensesRequest> finalOutput = new ApiResponse<>(
-                "Expense registered successfully with ID: " + expensesRequest.getID(),
+                "Expense registered successfully!!!",
                 HttpStatus.CREATED.value(),
                 expensesRequest
         );

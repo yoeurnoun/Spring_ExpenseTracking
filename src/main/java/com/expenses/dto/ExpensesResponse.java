@@ -18,4 +18,5 @@ public class ExpensesResponse {
     private BigDecimal amount;
     private String paymentType;
     private String remark;
+    private String currency;
 }

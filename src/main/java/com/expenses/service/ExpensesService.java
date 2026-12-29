@@ -8,5 +8,5 @@ import java.util.List;
 public interface ExpensesService {
     List<ExpensesResponse> findExpensesList();
 
-    ExpensesRequest registerNewExpense(ExpensesRequest expensesRequest);
+    ExpensesResponse registerNewExpense(ExpensesRequest expensesRequest);
 }

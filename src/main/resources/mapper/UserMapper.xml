@@ -57,4 +57,23 @@
         )
     </insert>
 
+    <select id="findUserForLogin"
+            parameterType="string"
+            resultType="com.expenses.dto.UserLoginData">
+
+        SELECT
+        u.id AS id,
+        u.username AS username,
+        u.password AS password,
+        u.full_name AS fullName,
+        u.status AS status,
+        ur.role_name AS roleName
+        FROM users u
+        LEFT JOIN user_roles ur
+               ON u.id = ur.user_id
+        WHERE u.username = #{username}
+        LIMIT 1
+
+    </select>
+
 </mapper>

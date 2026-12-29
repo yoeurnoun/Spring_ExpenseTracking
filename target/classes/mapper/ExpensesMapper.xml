@@ -10,6 +10,7 @@
         , a.date_time 			as "expenseDate"
         , b.category_name 		as "category"
         , c.payment_type_name 	as "paymentType"
+        , a.currency            as "currency"
         , a.amount 				as "amount"
         , a.remark 				as "remark"
         from expenses a
@@ -26,12 +27,14 @@
             expense_category_id ,
             payment_type_id ,
             amount ,
-            remark
+            remark ,
+            currency
         ) VALUES (
             #{category},
             #{paymentType},
             #{amount},
-            #{remark}
+            #{remark},
+            #{currency}
         )
     </insert>
 

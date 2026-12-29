@@ -33,6 +33,7 @@ public class UserServiceImpl implements UserService {
 
         String username = request.username().trim();
         String email = request.email().trim().toLowerCase();
+        String role = request.role().trim().toUpperCase();
 
         // Check username
         if (userMapper.checkUsername(username) > 0) {
@@ -66,7 +67,7 @@ public class UserServiceImpl implements UserService {
         // Assign default USER role
         userMapper.insertUserRole(
                 user.getUserId(),
-                "USER"
+                role
         );
 
         return new UserRegisterResponse(
@@ -74,7 +75,7 @@ public class UserServiceImpl implements UserService {
                 user.getUserId(),
                 username,
                 email,
-                "USER"
+                role
         );
     }
 }

@@ -23,7 +23,7 @@ public class ExpensesServiceImpl implements ExpensesService{
     }
 
     @Override
-    public ExpensesRequest registerNewExpense(ExpensesRequest expensesRequest) {
+    public ExpensesResponse registerNewExpense(ExpensesRequest expensesRequest) {
         // Logic to save the DTO to PostgreSQL database
         expensesMapper.registerNewExpense(expensesRequest);
 

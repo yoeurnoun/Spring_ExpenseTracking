@@ -23,6 +23,8 @@ public class UserRegisterRequest {
         @NotBlank(message = "Full name is required")
         public String fullName;
 
+        public String role;
+
         public String username() {
                 return username;
         }
@@ -33,6 +35,10 @@ public class UserRegisterRequest {
 
         public String fullName() {
                 return fullName;
+        }
+
+        public String role() {
+                return role;
         }
 
         public @Nullable CharSequence password() {return  password;}
