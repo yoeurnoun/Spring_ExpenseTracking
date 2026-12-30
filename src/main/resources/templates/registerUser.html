@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account - MY APP</title>
+  <link rel="stylesheet" href="registerUser.css" />
+</head>
+<body>
+  <main class="auth-wrapper">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="brand">MY APP</div>
+      <h1 id="auth-title">Create Account</h1>
+      <p class="subtitle">Join us today! Create your account.</p>
+
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+          />
+          <small class="error-msg" id="fullNameError"></small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required
+          />
+          <small class="error-msg" id="emailError"></small>
+        </div>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Choose a username"
+            autocomplete="username"
+            required
+          />
+          <small class="error-msg" id="usernameError"></small>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-group">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter password"
+              autocomplete="new-password"
+              required
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+          </div>
+
+          <div class="strength-meter" aria-hidden="true">
+            <span class="strength-bar" data-index="0"></span>
+            <span class="strength-bar" data-index="1"></span>
+            <span class="strength-bar" data-index="2"></span>
+          </div>
+          <small class="error-msg" id="passwordError"></small>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="input-group">
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Confirm password"
+              autocomplete="new-password"
+              required
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="confirmPassword"
+              aria-label="Show confirm password"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+          </div>
+          <small class="error-msg" id="confirmPasswordError"></small>
+        </div>
+
+        <button type="submit" class="submit-btn">Create Account</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="footer-text">
+        Already have an account? <a href="#signin" id="signInLink">Sign In</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="registerUser.js"></script>
+</body>
+</html>
